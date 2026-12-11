@@ -1,4 +1,7 @@
 {
+  "dark-mode": "深色模式",
+  "switch-to-light-mode": "切换到浅色模式",
+  "switch-to-dark-mode": "切换到深色模式",
   "all-rights-reserved": "© {{name}}, 版权所有",
   "coming-soon": "即将推出...",
   "error-404-not-found": "您尝试访问的页面不存在 :(",

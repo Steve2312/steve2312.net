@@ -1,12 +1,12 @@
 import LanguageSwitcher from '../molecules/LanguageSwitcher.tsx';
-import React, { createRef, RefObject, useEffect, useState } from 'react';
+import ThemeSwitcher from '../molecules/ThemeSwitcher.tsx';
+import React, { useEffect, useRef, useState } from 'react';
 
 type Props = {
     threshold: number;
 };
 const Navigation: React.FC<Props> = (props) => {
-    const navigationRef: RefObject<HTMLDivElement> =
-        createRef<HTMLDivElement>();
+    const navigationRef = useRef<HTMLElement>(null);
     const [passedThreshold, setPassedThreshold] = useState(
         props.threshold == 0
     );
@@ -19,9 +19,11 @@ const Navigation: React.FC<Props> = (props) => {
                 target.scrollY -
                 (navigationRef.current?.clientHeight || 0);
 
-            delta > 0
-                ? passedThreshold && setPassedThreshold(false)
-                : !passedThreshold && setPassedThreshold(true);
+            if (delta > 0 && passedThreshold) {
+                setPassedThreshold(false);
+            } else if (delta <= 0 && !passedThreshold) {
+                setPassedThreshold(true);
+            }
         };
 
         window.addEventListener('scroll', checkThreshold);
@@ -30,15 +32,22 @@ const Navigation: React.FC<Props> = (props) => {
 
     return (
         <nav
-            className={`fixed flex justify-between w-full p-10 z-50 transition-all ${
-                passedThreshold && 'bg-gradient-to-b from-black to-transparent'
+            className={`fixed top-0 left-0 w-full z-50 bg-paper border-b transition-[border-color,box-shadow] ${
+                passedThreshold
+                    ? 'border-ink/30 shadow-sm'
+                    : 'border-divider shadow-none'
             }`}
             ref={navigationRef}
         >
-            <span className="md:text-lg font-bold tracking-wider">
-                Steve2312
-            </span>
-            <LanguageSwitcher />
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-8 lg:px-12">
+                <span className="text-base md:text-lg font-bold tracking-tight">
+                    Steve2312
+                </span>
+                <div className="flex items-center gap-3">
+                    <ThemeSwitcher />
+                    <LanguageSwitcher />
+                </div>
+            </div>
         </nav>
     );
 };

@@ -6,7 +6,7 @@ type Props = {
 export const PageLoader: React.FC<Props> = (props) => {
     return (
         <div
-            className={`fixed h-screen w-screen flex justify-center bg-white items-center z-[100] transition-all ${
+            className={`fixed h-screen w-screen flex justify-center bg-paper text-ink items-center z-[100] transition-all ${
                 !props.loading && 'opacity-0 pointer-events-none'
             }`}
         >

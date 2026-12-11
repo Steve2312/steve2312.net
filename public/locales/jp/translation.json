@@ -1,4 +1,7 @@
 {
+  "dark-mode": "ダークモード",
+  "switch-to-light-mode": "ライトモードに切り替える",
+  "switch-to-dark-mode": "ダークモードに切り替える",
   "all-rights-reserved": "© {{name}}, 全著作権所有",
   "coming-soon": "近日公開。。。",
   "error-404-not-found": "アクセスしようとしているページは存在しません :(",

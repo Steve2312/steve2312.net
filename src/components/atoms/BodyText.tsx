@@ -10,7 +10,7 @@ type Props = {
 
 const BodyText: React.FC<Props> = (props) => {
     return (
-        <div className="flex flex-col gap-5 text-gray-300">
+        <div className="flex flex-col gap-5 text-ink-muted">
             {props.body?.split('\n').map((text) => (
                 <p className={props.className} key={text}>
                     {text}

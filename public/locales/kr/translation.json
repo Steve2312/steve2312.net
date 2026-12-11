@@ -1,4 +1,7 @@
 {
+  "dark-mode": "다크 모드",
+  "switch-to-light-mode": "라이트 모드로 전환",
+  "switch-to-dark-mode": "다크 모드로 전환",
   "all-rights-reserved": "© {{name}}, 판권 소유",
   "coming-soon": "출시 예정...",
   "error-404-not-found": "방문하려는 페이지가 존재하지 않습니다 :(",

@@ -18,8 +18,10 @@ const Home: React.FC = () => {
                 {prismicHomePage && (
                     <>
                         <Navigation threshold={100} />
-                        <Header prismicHomePage={prismicHomePage} />
-                        <Slice sliceZone={prismicHomePage.data.body} />
+                        <main>
+                            <Header prismicHomePage={prismicHomePage} />
+                            <Slice sliceZone={prismicHomePage.data.body} />
+                        </main>
                         <Footer />
                     </>
                 )}

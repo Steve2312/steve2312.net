@@ -1,10 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-black text-white border-slate-800">
+<html lang="en" class="bg-paper text-ink">
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/vite.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Steve2312</title>
+        <script>
+            (() => {
+                const root = document.documentElement;
+                let preference = null;
+                let storageAvailable = true;
+
+                try {
+                    const saved = localStorage.getItem('theme');
+                    if (saved === 'light' || saved === 'dark') {
+                        preference = saved;
+                    } else if (saved !== null) {
+                        console.warn('Ignoring an invalid saved theme preference.');
+                    }
+                } catch (error) {
+                    storageAvailable = false;
+                    console.warn('Theme storage is unavailable; using dark mode.', error);
+                }
+
+                root.dataset.themePreference = preference ?? '';
+                root.dataset.themeStorage = storageAvailable ? 'available' : 'unavailable';
+                root.dataset.theme = preference ?? (
+                    !storageAvailable || matchMedia('(prefers-color-scheme: dark)').matches
+                        ? 'dark'
+                        : 'light'
+                );
+                root.style.colorScheme = root.dataset.theme;
+            })();
+        </script>
+        <link rel="stylesheet" href="/src/index.css" />
     </head>
     <body>
         <div id="root"></div>

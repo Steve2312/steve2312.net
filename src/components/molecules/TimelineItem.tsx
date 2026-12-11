@@ -1,4 +1,3 @@
-import { RxDot, RxDotFilled } from 'react-icons/rx';
 import Heading from '../atoms/Heading.tsx';
 import { HeadingType } from '../../types/components.types.ts';
 import BodyText from '../atoms/BodyText.tsx';
@@ -18,36 +17,33 @@ const TimelineItem: React.FC<Props> = ({
     isLast,
 }) => {
     return (
-        <div className="flex justify-center gap-10">
-            <div className="flex flex-col items-center">
-                <div
-                    className={`flex-1 bg-white ${isFirst ? 'w-0' : 'w-0.5'}`}
-                ></div>
-                {isFirst ? (
-                    <RxDotFilled className="text-5xl" />
-                ) : (
-                    <RxDot className="text-5xl" />
-                )}
-                <div
-                    className={`flex-1 bg-white ${isLast ? 'w-0' : 'w-0.5'}`}
-                ></div>
-            </div>
-            <div className="flex-1 border border-neutral-800 p-5 rounded-lg bg-neutral-950 my-5">
-                <span className="block text-neutral-600 mb-4 text-sm">
-                    {prismicTimelineItem.begin_date} -{' '}
-                    {prismicTimelineItem.end_date}
-                </span>
-                <Heading
-                    level={3}
-                    type={HeadingType.CARD_HEADING}
-                    className="mb-2"
-                >
-                    {prismicTimelineItem.company[0]?.text}
-                </Heading>
-                <BodyText
-                    className="mb-4"
-                    field={prismicTimelineItem.company_description}
-                />
+        <li
+            className={`relative min-w-0 border-l border-divider pl-8 ${
+                isLast ? 'pb-0' : 'pb-12'
+            }`}
+        >
+            <span
+                aria-hidden="true"
+                className={`absolute -left-[6px] top-1.5 size-[11px] rounded-full border border-accent ${
+                    isFirst ? 'bg-accent' : 'bg-paper'
+                }`}
+            ></span>
+            <span className="block mb-3 text-sm font-medium tracking-wide text-ink-muted">
+                {prismicTimelineItem.begin_date} -{' '}
+                {prismicTimelineItem.end_date}
+            </span>
+            <Heading
+                level={3}
+                type={HeadingType.CARD_HEADING}
+                className="mb-2"
+            >
+                {prismicTimelineItem.company[0]?.text}
+            </Heading>
+            <BodyText
+                className="mb-4 leading-7"
+                field={prismicTimelineItem.company_description}
+            />
+            <div className="mt-4 border-t border-divider pt-4">
                 <Heading
                     level={4}
                     type={HeadingType.CARD_SUB_HEADING}
@@ -56,12 +52,12 @@ const TimelineItem: React.FC<Props> = ({
                     {prismicTimelineItem.position[0]?.text}
                 </Heading>
                 <BodyText
-                    className="mb-4"
+                    className="mb-4 leading-7"
                     field={prismicTimelineItem.position_description}
                 />
                 <Link>{prismicTimelineItem.link_anchor}</Link>
             </div>
-        </div>
+        </li>
     );
 };
 

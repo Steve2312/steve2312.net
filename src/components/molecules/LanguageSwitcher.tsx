@@ -1,28 +1,30 @@
 import { useTranslation } from 'react-i18next';
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const LanguageSwitcher: React.FC = () => {
     const { i18n } = useTranslation();
 
     const [show, setShow] = useState(false);
+    const menuId = useId();
+    const containerRef = useRef<HTMLDivElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
 
-    const getDelay = (index: number, ascending: boolean): string => {
-        switch (index) {
-            case 0:
-                return ascending ? 'delay-[0ms]' : 'delay-[200ms]';
-            case 1:
-                return ascending ? 'delay-[50ms]' : 'delay-[150ms]';
-            case 2:
-                return ascending ? 'delay-[100ms]' : 'delay-[100ms]';
-            case 3:
-                return ascending ? 'delay-[150ms]' : 'delay-[50ms]';
-            case 4:
-                return ascending ? 'delay-[200ms]' : 'delay-[0ms]';
-            default:
-                return '';
+    useEffect(() => {
+        if (!show) {
+            return;
         }
-    };
+
+        const closeOnOutsidePress = (event: PointerEvent): void => {
+            if (!containerRef.current?.contains(event.target as Node)) {
+                setShow(false);
+            }
+        };
+
+        document.addEventListener('pointerdown', closeOnOutsidePress);
+        return () =>
+            document.removeEventListener('pointerdown', closeOnOutsidePress);
+    }, [show]);
 
     const getLanguageLabel = (language: string): string => {
         switch (language) {
@@ -39,41 +41,57 @@ const LanguageSwitcher: React.FC = () => {
         }
     };
 
+    const handleKeyDown = (event: React.KeyboardEvent): void => {
+        if (event.key === 'Escape' && show) {
+            event.stopPropagation();
+            setShow(false);
+            toggleRef.current?.focus();
+        }
+    };
+
+    const handleBlur = (event: React.FocusEvent): void => {
+        if (!containerRef.current?.contains(event.relatedTarget as Node)) {
+            setShow(false);
+        }
+    };
+
     return (
-        <div className="relative">
+        <div
+            className="relative"
+            ref={containerRef}
+            onKeyDown={handleKeyDown}
+            onBlur={handleBlur}
+        >
             <button
-                className="md:text-lg font-bold tracking-wider hover:underline underline-offset-4"
+                type="button"
+                ref={toggleRef}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-divider px-4 text-sm md:text-base font-bold tracking-wider text-ink transition-colors hover:border-ink"
+                aria-expanded={show}
+                aria-controls={menuId}
                 onClick={() => setShow(!show)}
             >
                 {getLanguageLabel(i18n.language)}
             </button>
-            <ul className="absolute right-0 z-10">
-                {i18n.languages
-                    .filter((language) => language !== i18n.language)
-                    .map((language, index) => (
-                        <li
-                            key={language}
-                            className={`mt-6 transition-all ${getDelay(
-                                index,
-                                show
-                            )} ${
-                                show
-                                    ? 'opacity-100'
-                                    : 'opacity-0 translate-x-10 pointer-events-none'
-                            }`}
-                        >
-                            <span
-                                className={
-                                    'text-gray-300 hover:text-gray-100 md:text-lg font-bold tracking-wider hover:underline underline-offset-4 whitespace-nowrap block text-right transition-colors'
-                                }
-                            >
-                                <Link to={'/' + language} reloadDocument>
+            {show && (
+                <ul
+                    id={menuId}
+                    className="absolute right-0 top-full z-10 mt-2 min-w-full border border-divider bg-paper-raised shadow-sm"
+                >
+                    {i18n.languages
+                        .filter((language) => language !== i18n.language)
+                        .map((language) => (
+                            <li key={language}>
+                                <Link
+                                    to={'/' + language}
+                                    reloadDocument
+                                    className="flex min-h-11 items-center justify-end whitespace-nowrap px-4 text-sm md:text-base font-bold tracking-wider text-ink transition-colors hover:text-accent hover:underline underline-offset-4"
+                                >
                                     {getLanguageLabel(language)}
                                 </Link>
-                            </span>
-                        </li>
-                    ))}
-            </ul>
+                            </li>
+                        ))}
+                </ul>
+            )}
         </div>
     );
 };

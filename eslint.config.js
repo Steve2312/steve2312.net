@@ -1,0 +1,28 @@
+import js from '@eslint/js';
+import tsParser from '@typescript-eslint/parser';
+import tsPlugin from '@typescript-eslint/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import globals from 'globals';
+
+export default [
+    {
+        files: ['src/**/*.{ts,tsx}'],
+        languageOptions: {
+            parser: tsParser,
+            globals: globals.browser,
+        },
+        plugins: {
+            '@typescript-eslint': tsPlugin,
+            'react-hooks': reactHooks,
+            'react-refresh': reactRefresh,
+        },
+        rules: {
+            ...js.configs.recommended.rules,
+            ...tsPlugin.configs['eslint-recommended'].overrides[0].rules,
+            ...tsPlugin.configs.recommended.rules,
+            ...reactHooks.configs.flat.recommended.rules,
+            'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
+        },
+    },
+];

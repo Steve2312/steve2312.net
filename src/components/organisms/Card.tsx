@@ -9,15 +9,15 @@ type Props = {
 
 const Card: React.FC<Props> = (props) => {
     return (
-        <section className="bg-red-500">
-            <SafeArea className="flex flex-col gap-20 md:py-40 py-20 text-black">
-                <hr className="border-black w-5 border-2 z-10" />
-                <p className="font-semibold text-2xl tracking-wide z-10">
-                    {props.prismicCard.primary.text}
-                </p>
-                <Link className="font-semibold">
-                    {props.prismicCard.primary.link_anchor}
-                </Link>
+        <section className="border-t border-divider">
+            <SafeArea>
+                <div className="flex flex-col gap-8 border border-divider bg-paper-raised p-8 md:gap-10 md:p-14">
+                    <hr className="w-12 border-0 border-t-2 border-accent" />
+                    <p className="max-w-3xl text-2xl font-medium leading-snug tracking-tight text-ink md:text-4xl wrap-break-word">
+                        {props.prismicCard.primary.text}
+                    </p>
+                    <Link>{props.prismicCard.primary.link_anchor}</Link>
+                </div>
             </SafeArea>
         </section>
     );

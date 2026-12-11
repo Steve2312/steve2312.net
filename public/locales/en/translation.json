@@ -1,4 +1,7 @@
 {
+  "dark-mode": "Dark mode",
+  "switch-to-light-mode": "Switch to light mode",
+  "switch-to-dark-mode": "Switch to dark mode",
   "all-rights-reserved": "© {{name}}, All Rights Reserved",
   "coming-soon": "Coming soon...",
   "error-404-not-found": "The page you are trying to visit does not exist :(",
